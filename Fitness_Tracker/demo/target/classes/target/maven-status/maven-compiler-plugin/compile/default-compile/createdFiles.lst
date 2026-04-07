@@ -1,0 +1,13 @@
+io/reflectoring/demo/WeightLog.class
+io/reflectoring/demo/repository/UserRepository.class
+io/reflectoring/demo/controller/WeightLogController.class
+io/reflectoring/demo/dto/CreateCalorieLogRequest.class
+io/reflectoring/demo/DemoApplication.class
+io/reflectoring/demo/dto/WeightLogRequest.class
+io/reflectoring/demo/repository/CalorieLogRepository.class
+io/reflectoring/demo/CalorieLog.class
+io/reflectoring/demo/dto/WeightLogResponse.class
+io/reflectoring/demo/controller/UserController.class
+io/reflectoring/demo/User.class
+io/reflectoring/demo/controller/CalorieController.class
+io/reflectoring/demo/repository/WeightLogRepository.class
