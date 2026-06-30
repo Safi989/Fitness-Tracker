@@ -1,8 +1,10 @@
 package io.reflectoring.demo.controller;
 
-import io.reflectoring.demo.CalorieLog;
-import io.reflectoring.demo.User;
+import io.reflectoring.demo.entity.CalorieLog;
+import io.reflectoring.demo.entity.User;
+import io.reflectoring.demo.dto.CalorieLogResponse;
 import io.reflectoring.demo.dto.CreateCalorieLogRequest;
+import io.reflectoring.demo.dto.DtoMapper;
 import io.reflectoring.demo.repository.CalorieLogRepository;
 import io.reflectoring.demo.repository.UserRepository;
 
@@ -14,7 +16,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.validation.Valid;
-
 
 @RestController
 public class CalorieController {
@@ -29,20 +30,21 @@ public class CalorieController {
 
     @PostMapping("/users/{id}/calories")
     @ResponseStatus(HttpStatus.CREATED)
-    public CalorieLog addCalories(@PathVariable Long id, @Valid @RequestBody CreateCalorieLogRequest req)
-    {
+    public CalorieLogResponse addCalories(@PathVariable Long id,
+                                          @Valid @RequestBody CreateCalorieLogRequest req) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
-
 
         LocalDate date = (req.date != null) ? req.date : LocalDate.now();
 
         CalorieLog log = new CalorieLog(user, date, req.calories, req.note);
-        return calorieLogRepository.save(log);
+        CalorieLog saved = calorieLogRepository.save(log);
+
+        return DtoMapper.toCalorieLogResponse(saved);
     }
 
     @GetMapping("/users/{id}/calories")
-    public List<CalorieLog> getCalories(
+    public List<CalorieLogResponse> getCalories(
             @PathVariable Long id,
             @RequestParam(required = false) LocalDate date
     ) {
@@ -51,9 +53,15 @@ public class CalorieController {
         }
 
         if (date != null) {
-            return calorieLogRepository.findByUserIdAndDateOrderByCreatedAtDesc(id, date);
+            return calorieLogRepository.findByUserIdAndDateOrderByCreatedAtDesc(id, date)
+                    .stream()
+                    .map(DtoMapper::toCalorieLogResponse)
+                    .toList();
         }
 
-        return calorieLogRepository.findByUserIdOrderByDateDescCreatedAtDesc(id);
+        return calorieLogRepository.findByUserIdOrderByDateDescCreatedAtDesc(id)
+                .stream()
+                .map(DtoMapper::toCalorieLogResponse)
+                .toList();
     }
 }

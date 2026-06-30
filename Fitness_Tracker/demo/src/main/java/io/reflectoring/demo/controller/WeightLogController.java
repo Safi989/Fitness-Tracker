@@ -1,8 +1,8 @@
 package io.reflectoring.demo.controller;
 
-import io.reflectoring.demo.User;
+import io.reflectoring.demo.entity.User;
 import io.reflectoring.demo.repository.UserRepository;
-import io.reflectoring.demo.WeightLog;
+import io.reflectoring.demo.entity.WeightLog;
 import io.reflectoring.demo.repository.WeightLogRepository;
 import io.reflectoring.demo.dto.WeightLogRequest;
 import io.reflectoring.demo.dto.WeightLogResponse;
@@ -42,7 +42,7 @@ public class WeightLogController {
                 new WeightLog(user, LocalDate.now(), req.getWeight())
         );
 
-        return new WeightLogResponse(saved.getId(), saved.getDate(), saved.getWeight());
+        return new WeightLogResponse(saved.getId(), saved.getDate(), saved.getWeight(), saved.getUser().getId());
     }
 
     // GET /users/{id}/weight
@@ -55,7 +55,7 @@ public class WeightLogController {
 
         return weightLogRepository.findByUser_Id(userId)
                 .stream()
-                .map(w -> new WeightLogResponse(w.getId(), w.getDate(), w.getWeight()))
+                .map(w -> new WeightLogResponse(w.getId(), w.getDate(), w.getWeight(), w.getUser().getId()))
                 .toList();
     }
 }

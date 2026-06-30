@@ -1,4 +1,4 @@
-package io.reflectoring.demo;
+package io.reflectoring.demo.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
@@ -48,4 +48,5 @@ public class ExerciseLog {
 
     public double getWeight() { return weight; }
     public void setWeight(double weight) { this.weight = weight; }
+
 }

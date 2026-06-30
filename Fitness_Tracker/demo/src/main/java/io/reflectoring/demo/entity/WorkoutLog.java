@@ -1,6 +1,8 @@
-package io.reflectoring.demo;
+package io.reflectoring.demo.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import io.reflectoring.demo.entity.ExerciseLog;
+import io.reflectoring.demo.entity.User;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;

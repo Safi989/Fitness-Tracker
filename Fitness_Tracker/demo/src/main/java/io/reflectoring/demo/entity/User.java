@@ -1,4 +1,4 @@
-package io.reflectoring.demo;
+package io.reflectoring.demo.entity;
 
 import jakarta.persistence.*;
 

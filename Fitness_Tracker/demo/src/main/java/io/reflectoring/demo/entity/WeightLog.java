@@ -1,5 +1,6 @@
-package io.reflectoring.demo;
+package io.reflectoring.demo.entity;
 
+import io.reflectoring.demo.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -39,8 +40,10 @@ public class WeightLog {
     }
 
     public void setUser(User user) {
+        this.user = user;
     }
 
     public void setDate(LocalDate now) {
+        this.date = now;
     }
 }

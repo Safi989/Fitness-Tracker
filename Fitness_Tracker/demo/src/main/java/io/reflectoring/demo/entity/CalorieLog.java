@@ -1,4 +1,4 @@
-package io.reflectoring.demo;
+package io.reflectoring.demo.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
